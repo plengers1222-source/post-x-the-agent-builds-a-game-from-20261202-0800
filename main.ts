@@ -23,9 +23,25 @@ try {
   process.exit(1);
 }
 
-const url = data?.url;
+if (
+  typeof data !== 'object' ||
+  data === null ||
+  Array.isArray(data) ||
+  Object.prototype.toString.call(data) !== '[object Object]'
+) {
+  process.stderr.write('Error: parsed POST.json is not a plain object.\n');
+  process.exit(1);
+}
+
+const keys = Object.keys(data);
+if (keys.length !== 1 || keys[0] !== 'url') {
+  process.stderr.write('Error: POST.json must be an object with exactly one key "url".\n');
+  process.exit(1);
+}
+
+const url = data.url;
 if (typeof url !== 'string') {
-  process.stderr.write('Error: "url" field in POST.json is missing or not a string.\n');
+  process.stderr.write('Error: "url" field in POST.json is not a string.\n');
   process.exit(1);
 }
 
